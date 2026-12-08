@@ -1,35 +1,35 @@
 # KICKZONE
 
-An Android app for booking five-a-side and seven-a-side football pitches: find a pitch, see its price, rating and free slots, pick a date, time and duration, choose how to pay, and get a booking code.
+تطبيق أندرويد لحجز ملاعب الكورة الخماسي والسباعي: تلاقي ملعب، تشوف سعره وتقييمه والمواعيد الفاضية، تختار التاريخ والوقت ومدة اللعب، تدفع، وتاخد كود الحجز.
 
-Kotlin and Jetpack Compose (Material 3), MVVM, single-activity Navigation Compose graph. Arabic interface, right to left, dark theme with an electric-lime accent.
+مكتوب بـ Kotlin و Jetpack Compose (Material 3)، على معمارية MVVM، بشاشة واحدة وشبكة تنقل Navigation Compose. الواجهة عربي من اليمين للشمال، بثيم غامق ولمسة أخضر ليموني.
 
-## What it does
+## بيعمل إيه
 
-- **Sign up or log in.** Name, phone, city and email; an email that is already registered is rejected.
-- **Browse pitches.** Five sample pitches in Cairo, Giza, Alexandria and Tanta, with search by name or city and filters for كل / خماسي / سباعي.
-- **Pitch details.** Turf type, price per hour, rating and review count, amenities, and the free time slots.
-- **Book.** Pick a date, a time slot, one or two hours, and a payment method: cash at the pitch, e-wallet (Vodafone Cash / InstaPay) or bank card. The total is the pitch price times the hours plus a 25 EGP booking fee.
-- **Booking ticket.** Confirming creates a booking with a `KZ-#####` code and takes you to My Bookings.
-- **My bookings.** Upcoming, completed and cancelled, with cancel on an upcoming booking.
-- **Profile.** Name, email, phone, home area, currency (EGP) and points.
+- **حساب جديد أو دخول.** الاسم والهاتف والمدينة والبريد؛ والبريد المسجل قبل كده بيترفض.
+- **تصفح الملاعب.** خمس ملاعب تجريبية في القاهرة والجيزة والإسكندرية وطنطا، مع بحث بالاسم أو المدينة وفلاتر الكل / خماسي / سباعي.
+- **تفاصيل الملعب.** نوع النجيل، سعر الساعة، التقييم وعدد المراجعات، المرافق، والمواعيد الفاضية.
+- **الحجز.** تختار تاريخ وموعد ومدة ساعة أو ساعتين وطريقة الدفع: كاش في الملعب، محفظة إلكترونية (فودافون كاش / إنستاباي)، أو بطاقة بنكية. الإجمالي سعر الساعة في عدد الساعات زائد ٢٥ جنيه رسوم حجز.
+- **تذكرة الحجز.** التأكيد بيعمل حجز بكود `KZ-#####` وبيوديك على حجوزاتي.
+- **حجوزاتي.** قادمة وسابقة وملغاة، مع إلغاء للحجز القادم.
+- **حسابي.** الاسم والبريد والهاتف والمنطقة الأساسية والعملة (الجنيه المصري) والنقاط.
 
-## Stack
+## التقنيات
 
 | | |
 |---|---|
-| Language | Kotlin 2.0.20 |
-| UI | Jetpack Compose, Material 3 (BOM 2024.09.03) |
-| Navigation | Navigation Compose 2.8.2 |
-| State | ViewModel with Compose state (lifecycle-viewmodel-compose 2.8.6) |
-| Build | AGP 8.5.2, Gradle 8.7, Java 17 |
-| SDK | minSdk 24, targetSdk 35, compileSdk 35 |
+| اللغة | Kotlin 2.0.20 |
+| الواجهة | Jetpack Compose و Material 3 (BOM 2024.09.03) |
+| التنقل | Navigation Compose 2.8.2 |
+| الحالة | ViewModel مع حالة Compose (lifecycle-viewmodel-compose 2.8.6) |
+| البناء | AGP 8.5.2 و Gradle 8.7 و Java 17 |
+| الـ SDK | minSdk 24 و targetSdk 35 و compileSdk 35 |
 
-## Screens
+## الشاشات
 
-Splash (1.5s) → Auth → Home → Pitch details → Booking → My bookings → Profile. A bottom bar with الرئيسية / حجوزاتي / حسابي shows on Home, My Bookings and Profile.
+Splash (ثانية ونص) ثم الدخول، الرئيسية، تفاصيل الملعب، الحجز، حجوزاتي، وحسابي. وشريط سفلي بـ الرئيسية / حجوزاتي / حسابي بيظهر في الرئيسية وحجوزاتي وحسابي.
 
-## Project layout
+## هيكل المشروع
 
 ```
 app/src/main/java/com/kickzone/app/
@@ -43,9 +43,9 @@ app/src/main/java/com/kickzone/app/
   ui/theme/                        colours and the Material 3 theme
 ```
 
-## Run it
+## التشغيل
 
-You need JDK 17 and the Android SDK. Android Studio (Ladybug or newer) installs both.
+محتاج JDK 17 و Android SDK. Android Studio (Ladybug أو أحدث) بيثبت الاتنين.
 
 ```sh
 git clone https://github.com/yousefelbiayle/KickzoneApp.git
@@ -53,11 +53,11 @@ cd KickzoneApp
 ./gradlew assembleDebug     # APK lands in app/build/outputs/apk/debug/
 ```
 
-Or open the folder in Android Studio and run the `app` configuration on a device or emulator running Android 7.0 (API 24) or newer.
+أو افتح الفولدر في Android Studio وشغّل إعداد `app` على جهاز أو محاكي أندرويد 7.0 (API 24) أو أحدث.
 
-The repo ships the Gradle wrapper for 8.7, so no Gradle install is needed.
+المشروع فيه Gradle wrapper لإصدار 8.7، فمش محتاج تنزّل Gradle بنفسك.
 
-## Notes
+## ملاحظات
 
-- All data is local sample data in `KickzoneRepository`. There is no backend and nothing is saved between launches: registering, booking and cancelling change in-memory state only.
-- The UI is Arabic and forces RTL layout in `KickzoneTheme`.
+- كل البيانات تجريبية ومحلية في `KickzoneRepository`. مفيش سيرفر ومفيش حفظ بين التشغيلات: التسجيل والحجز والإلغاء بيغيّروا حالة في الذاكرة بس.
+- الواجهة عربي وبتفرض اتجاه RTL في `KickzoneTheme`.
